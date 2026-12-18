@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>:root{--bg:#0F1115;--ink:#ECEDF1;--muted:#7E8492;--soft:#C2C7D1;--line:#252A33;--card:#181B22;--cardbd:#2A303B;--accent:#4AA0FF;}
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=block"><style>:root{--bg:#0F1115;--ink:#ECEDF1;--muted:#7E8492;--soft:#C2C7D1;--line:#252A33;--card:#181B22;--cardbd:#2A303B;--accent:#4AA0FF;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{width:1080px;height:1920px;}
 body{font-family:'Pretendard','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);
@@ -97,6 +97,22 @@ u{text-decoration:none;background:linear-gradient(transparent 60%,color-mix(in s
 .imghook em{color:#8CC2FF;}
 .imghook u{background:linear-gradient(transparent 60%,rgba(2,115,255,.62) 0);}
 .imghook .kick{text-shadow:none;}
+/* 블루+고양이 표지 (2026-10-06) */
+.kickrow{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-bottom:46px;}
+.kickrow .kick{margin-bottom:0;align-self:flex-end;}
+.kickcat{height:118px;margin-bottom:-2px;}
+.kickcat-ol{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);}
+.hscript{font-family:'Caveat',cursive;font-weight:600;font-size:64px;color:#fff;margin-top:6px;line-height:1;}
+.hrule{height:3px;background:rgba(255,255,255,.85);margin-top:22px;}
+.hscript+.hrule+.hooksub{margin-top:26px;}
+.bluehook{background:#0273FF !important;}
+.bluehook .scrim{background:linear-gradient(180deg,rgba(2,115,255,0) 0%,rgba(2,115,255,0) 44%,
+  rgba(2,115,255,.86) 62%,#0273FF 74%,#0273FF 100%) !important;}
+.bluehook .inner{text-shadow:none;}
+.bluehook .kick{background:#0A0C10;color:#fff;}
+.bluehook em{color:#fff;background:#0A0C10;padding:0 .14em;border-radius:6px;font-style:normal;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.bluehook .hooksub{color:#fff;}
 /* 커버 상단 중앙 한 줄(topnote). 프로필 그리드 4:5 크롭(285~1635) 안쪽인 300px에 둔다.
    더 위로 올리면 그리드 썸네일에서 잘린다. 크기는 hooksub(42px)와 동일. */
 .topnote{position:absolute;left:96px;right:96px;top:var(--notetop,300px);text-align:center;
@@ -112,6 +128,40 @@ u{text-decoration:none;background:linear-gradient(transparent 60%,color-mix(in s
   justify-content:flex-start;min-height:0;}
 .splithook .hbody{margin-top:0;}
 .splithook .bot{margin-top:64px;}
+
+
+/* ── 이미지 훅 (fade, 2026-10-02 드롭샷형) ─────────────────────────────
+   사진과 글자 패널 사이에 경계선을 두지 않는다. 사진 아래쪽이 배경색으로 녹아들고
+   글자는 그 녹는 구간 위에 걸친다. 글자·로고는 그리드 4:5 크롭(285~1635) 안쪽. */
+.frame.fadehook{padding:0;}
+.fadehook .ph{position:absolute;left:0;right:0;top:0;height:var(--imgh,66%);overflow:hidden;}
+.fadehook .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--imgpos,center 26%);
+  filter:contrast(1.08) saturate(1.18);}
+.fadehook .ph::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(20,21,43,0) 45%,rgba(20,21,43,.55) 70%,var(--bg) 100%);}
+.fadehook .inner{position:absolute;left:0;right:0;bottom:0;padding:0 84px 300px;
+  display:flex;flex-direction:column;}
+.fadehook .hookh{color:#fff;line-height:1.22;letter-spacing:-.035em;text-shadow:0 4px 30px rgba(0,0,0,.45);}
+.fadehook em{color:var(--em,var(--accent));}
+.fadehook .brand{margin-top:52px;height:50px;display:block;opacity:.95;}
+.fadehook .brand img{height:100%;width:auto;display:block;}
+
+
+/* ── 사진 슬라이드 (statement/big/table/cta + "img", 2026-10-02 드롭샷형) ─────────
+   글자만 있는 장은 PPT처럼 보인다. 위 사진(아래로 배경색에 녹음) + 아래 큰 글자. */
+.frame.photoslide{padding:0;}
+.photoslide .ph{position:absolute;left:0;right:0;top:0;height:var(--imgh,50%);overflow:hidden;}
+.photoslide .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--imgpos,center 40%);
+  filter:contrast(1.06) saturate(1.15);}
+.photoslide .ph::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 55%,var(--bg) 100%);}
+.photoslide .top{position:absolute;left:96px;right:96px;top:72px;color:rgba(255,255,255,.95);z-index:2;}
+.photoslide .body{position:absolute;left:0;right:0;top:calc(var(--imgh,50%) - 60px);bottom:0;
+  padding:0 96px 120px;display:flex;flex-direction:column;justify-content:flex-start;}
+.photoslide .h2{font-size:84px;line-height:1.24;letter-spacing:-.035em;}
+.photoslide .sub{font-size:42px;margin-top:40px;}
+.photoslide .disc{font-size:32px;}
+.photoslide .bot{position:absolute;left:96px;right:96px;bottom:110px;}
 
 /* ── big + 포스터 : 위 포스터 / 아래 관람료·제목 ─────────────────────
    공연 포스터는 비율이 제각각(2:3 ~ 1:1)이라 cover로 자르면 제목·날짜가 잘린다.
@@ -200,7 +250,17 @@ u{text-decoration:none;background:linear-gradient(transparent 60%,color-mix(in s
 .cov-hot i{font-style:normal;background:#0273FF;color:#fff;border-radius:12px;padding:10px 18px;font-size:32px;}
 .frame.notecover .body{padding-bottom:34px;}
 .frame.notecover .bot{padding-top:30px;border-top:1px solid rgba(2,115,255,.10);}
-</style></head><body><div class="frame"><div class="top"><span>마무리</span><span class="num">06 / 06</span></div><div class="body"><div class="ctah"><em>전체 8편</em>은<br>지난 게시물에</div><div class="ctasub">연극·뮤지컬·클래식·국악까지 모아 뒀어요.</div><div class="ctabox">저장해두고 연휴에 꺼내 보세요</div><div class="disc">일정·관람료는 바뀔 수 있어요. 예매는 공연명으로 검색하세요.</div><div class="handlebig"><span class="dot"></span>@nuku.mag</div></div></div><script>
+/* chat (카톡 말풍선, 2026-12-09) — "msgs":[["L","말"],["R","답"],["T","속마음"],["D","12월 9일"]] + "show":n
+   아직 안 나온 말풍선도 자리는 차지한다(visibility) → 하나씩 올라와도 화면이 안 흔들린다. "page":[3,7]로 쪽 번호 고정. */
+.chat{display:flex;flex-direction:column;gap:26px;margin-top:52px;}
+.chat .m{max-width:800px;font-size:48px;font-weight:700;line-height:1.38;padding:28px 38px;border-radius:36px;letter-spacing:-.02em;}
+.chat .L{align-self:flex-start;background:#262B36;color:#fff;border-top-left-radius:8px;}
+.chat .R{align-self:flex-end;background:var(--accent);color:#fff;border-top-right-radius:8px;}
+.chat .T{align-self:flex-end;background:none;border:3px dashed #566074;color:var(--soft);font-size:42px;margin-bottom:26px;}
+.chat .D{align-self:center;background:none;color:var(--muted);font-size:32px;padding:0;}
+.chat .off{visibility:hidden;}
+.chat+.sub{margin-top:40px;font-size:40px;}
+</style></head><body><div class="frame"><div class="top"><span>마무리</span><span class="num">06 / 06</span></div><div class="body"><div class="ctah">이번 주 <em>전체 8편</em>은<br>지난 게시물에</div><div class="ctasub">연극·뮤지컬·클래식·국악까지 모아 뒀어요.</div><div class="ctabox">저장해두고 주말에 꺼내 보세요</div><div class="disc">일정·관람료는 바뀔 수 있어요. 예매는 공연명으로 검색하세요.</div><div class="handlebig"><span class="dot"></span>@nuku.mag</div></div></div><script>
 (function(){
   function fit(el){
     var maxH=parseFloat(el.dataset.fith)||640,
